@@ -58,7 +58,9 @@ describe("getGodot tests", () => {
 
     const result = await getGodot("3.1.1", false);
 
-    expect(mockTcDownloadTool).toHaveBeenCalledWith("https://downloads.tuxfamily.org/godotengine/3.1.1/Godot_v3.1.1-stable_linux_headless.64.zip");
+    expect(mockTcDownloadTool).toHaveBeenCalledWith(
+      "https://github.com/godotengine/godot-builds/releases/download/3.1.1-stable/Godot_v3.1.1-stable_linux_headless.64.zip"
+    );
     // expect(mockTcExtrackZip).toHaveBeenCalledWith("/path/to/downloaded/godot", undefined);
     expect(mockTcCacheFile).toHaveBeenCalledWith("/path/to/extracted/godot/Godot_v3.1.1-stable_linux_headless.64", "godot", "godot", "3.1.1", "linux");
     expect(result).toBe("/path/to/cached/godot");
@@ -81,7 +83,9 @@ describe("getGodot tests", () => {
 
     const result = await getGodot("3.3.3", true);
 
-    expect(mockTcDownloadTool).toHaveBeenCalledWith("https://downloads.tuxfamily.org/godotengine/3.3.3/mono/Godot_v3.3.3-stable_mono_linux_headless_64.zip");
+    expect(mockTcDownloadTool).toHaveBeenCalledWith(
+      "https://github.com/godotengine/godot-builds/releases/download/3.3.3-stable/Godot_v3.3.3-stable_mono_linux_headless_64.zip"
+    );
     // expect(mockTcExtrackZip).toHaveBeenCalledWith("/path/to/downloaded/godot-mono", undefined);
     expect(mockIoMv).toHaveBeenCalledWith(
       "/path/to/extracted/godot-mono/Godot_v3.3.3-stable_mono_linux_headless_64/Godot_v3.3.3-stable_mono_linux_headless.64",
@@ -112,7 +116,9 @@ describe("getTemplates tests", () => {
 
     await getTemplates("3.1.1", false);
 
-    expect(mockTcDownloadTool).toHaveBeenCalledWith("https://downloads.tuxfamily.org/godotengine/3.1.1/Godot_v3.1.1-stable_export_templates.tpz");
+    expect(mockTcDownloadTool).toHaveBeenCalledWith(
+      "https://github.com/godotengine/godot-builds/releases/download/3.1.1-stable/Godot_v3.1.1-stable_export_templates.tpz"
+    );
     // expect(mockTcExtrackZip).toHaveBeenCalledWith("/path/to/downloaded/godot-templates", undefined);
     expect(mockTcCacheDir).toHaveBeenCalledWith("/path/to/extracted/godot-templates/templates", "godot-export-templates", "3.1.1", "linux");
     expect(mockIoRmRF).toHaveBeenCalledWith("/home/runner/.local/share/godot/templates/3.1.1.stable");
@@ -143,7 +149,9 @@ describe("getTemplates tests", () => {
 
     await getTemplates("3.3.3", true);
 
-    expect(mockTcDownloadTool).toHaveBeenCalledWith("https://downloads.tuxfamily.org/godotengine/3.3.3/mono/Godot_v3.3.3-stable_mono_export_templates.tpz");
+    expect(mockTcDownloadTool).toHaveBeenCalledWith(
+      "https://github.com/godotengine/godot-builds/releases/download/3.3.3-stable/Godot_v3.3.3-stable_export_templates.tpz"
+    );
     // expect(mockTcExtrackZip).toHaveBeenCalledWith("/path/to/downloaded/godot-mono-templates", undefined);
     expect(mockTcCacheDir).toHaveBeenCalledWith("/path/to/extracted/godot-mono-templates/templates", "godot-export-templates", "3.3.3-mono", "linux");
     expect(mockIoRmRF).toHaveBeenCalledWith("/home/runner/.local/share/godot/templates/3.3.3.stable.mono");

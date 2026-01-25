@@ -6,18 +6,17 @@ export async function getGodot(version: string, mono: boolean): Promise<string> 
   const godotLabel = "Godot " + version + (mono ? " Mono" : "");
   const godotCacheVersion = version + (mono ? "-mono" : "");
 
-  let godotPath = tc.find("godot", godotCacheVersion, process.platform);
+  let godotPath = tc.find("godot", godotCacheVersion, "linux");
 
   if (godotPath) {
     core.info(`${godotLabel} found in cache! Path: ${godotPath}`);
     return godotPath;
   }
-
-  core.info(`Attempting to download ${godotLabel} headless for linux...`);
-
   const godotFileName = `Godot_v${version}-stable_${mono ? "mono_" : ""}linux_headless${mono ? "_" : "."}64`;
-
-  const godotDownloadPath = await tc.downloadTool(`https://github.com/godotengine/godot-builds/releases/download/${version}/${godotFileName}.zip`);
+  const url = `https://github.com/godotengine/godot-builds/releases/download/${version}-stable/${godotFileName}.zip`;
+  core.info(`Attempting to download ${godotLabel} headless for linux...`);
+  core.info(`Download URL: ${url}`);
+  const godotDownloadPath = await tc.downloadTool(url);
   core.info(`${godotLabel} donwload sucessfull!`);
 
   core.info(`Attempting to extract ${godotLabel}`);
@@ -27,9 +26,9 @@ export async function getGodot(version: string, mono: boolean): Promise<string> 
   core.info("Adding to cache...");
   if (mono) {
     await io.mv(`${godotExtractPath}/${godotFileName}/Godot_v${version}-stable_mono_linux_headless.64`, `${godotExtractPath}/${godotFileName}/godot`);
-    godotPath = await tc.cacheDir(`${godotExtractPath}/${godotFileName}`, "godot", godotCacheVersion, process.platform);
+    godotPath = await tc.cacheDir(`${godotExtractPath}/${godotFileName}`, "godot", godotCacheVersion, "linux");
   } else {
-    godotPath = await tc.cacheFile(`${godotExtractPath}/${godotFileName}`, "godot", "godot", godotCacheVersion, process.platform);
+    godotPath = await tc.cacheFile(`${godotExtractPath}/${godotFileName}`, "godot", "godot", godotCacheVersion, "linux");
   }
 
   core.info(`${godotLabel} cached!`);
@@ -41,18 +40,17 @@ export async function getTemplates(version: string, mono: boolean): Promise<void
   const templatesLabel = "Export Templates for " + version + (mono ? " Mono" : "");
   const tenplatesCacheVersion = version + (mono ? "-mono" : "");
 
-  let templatesCachePath = tc.find("godot-export-templates", tenplatesCacheVersion, process.platform);
+  let templatesCachePath = tc.find("godot-export-templates", tenplatesCacheVersion, "linux");
 
   if (templatesCachePath) {
     core.info(`${templatesLabel} found in cache! Path: ${templatesCachePath}`);
   } else {
-    const templatesFileName = `Godot_v${version}-stable_${mono ? "mono_" : ""}export_templates`;
-
+    const templatesFileName = `Godot_v${version}-stable_export_templates`;
+    const url = `https://github.com/godotengine/godot-builds/releases/download/${version}-stable/${templatesFileName}.tpz`;
     core.info(`Attempting to download ${templatesLabel} export templates...`);
+    core.info(`Download URL: ${url}`);
 
-    const templatesDownloadPath = await tc.downloadTool(
-      `https://github.com/godotengine/godot-builds/releases/download/${version}/${templatesFileName}.tpz`
-    );
+    const templatesDownloadPath = await tc.downloadTool(url);
     core.info(`${templatesLabel} donwload sucessfull!`);
 
     core.info(`Attempting to extract ${templatesLabel}`);
@@ -60,7 +58,7 @@ export async function getTemplates(version: string, mono: boolean): Promise<void
     core.info(`${templatesLabel} extracted to ${templatesExtractPath}`);
 
     core.info("Adding to cache...");
-    templatesCachePath = await tc.cacheDir(`${templatesExtractPath}/templates`, "godot-export-templates", tenplatesCacheVersion, process.platform);
+    templatesCachePath = await tc.cacheDir(`${templatesExtractPath}/templates`, "godot-export-templates", tenplatesCacheVersion, "linux");
     core.info(`${templatesLabel} cached!`);
   }
 

@@ -43,14 +43,16 @@ function getGodot(version, mono) {
     return __awaiter(this, void 0, void 0, function* () {
         const godotLabel = "Godot " + version + (mono ? " Mono" : "");
         const godotCacheVersion = version + (mono ? "-mono" : "");
-        let godotPath = tc.find("godot", godotCacheVersion, process.platform);
+        let godotPath = tc.find("godot", godotCacheVersion, "linux");
         if (godotPath) {
             core.info(`${godotLabel} found in cache! Path: ${godotPath}`);
             return godotPath;
         }
-        core.info(`Attempting to download ${godotLabel} headless for linux...`);
         const godotFileName = `Godot_v${version}-stable_${mono ? "mono_" : ""}linux_headless${mono ? "_" : "."}64`;
-        const godotDownloadPath = yield tc.downloadTool(`https://github.com/godotengine/godot-builds/releases/download/${version}/${godotFileName}.zip`);
+        const url = `https://github.com/godotengine/godot-builds/releases/download/${version}-stable/${godotFileName}.zip`;
+        core.info(`Attempting to download ${godotLabel} headless for linux...`);
+        core.info(`Download URL: ${url}`);
+        const godotDownloadPath = yield tc.downloadTool(url);
         core.info(`${godotLabel} donwload sucessfull!`);
         core.info(`Attempting to extract ${godotLabel}`);
         const godotExtractPath = yield tc.extractZip(godotDownloadPath, undefined);
@@ -58,10 +60,10 @@ function getGodot(version, mono) {
         core.info("Adding to cache...");
         if (mono) {
             yield io.mv(`${godotExtractPath}/${godotFileName}/Godot_v${version}-stable_mono_linux_headless.64`, `${godotExtractPath}/${godotFileName}/godot`);
-            godotPath = yield tc.cacheDir(`${godotExtractPath}/${godotFileName}`, "godot", godotCacheVersion, process.platform);
+            godotPath = yield tc.cacheDir(`${godotExtractPath}/${godotFileName}`, "godot", godotCacheVersion, "linux");
         }
         else {
-            godotPath = yield tc.cacheFile(`${godotExtractPath}/${godotFileName}`, "godot", "godot", godotCacheVersion, process.platform);
+            godotPath = yield tc.cacheFile(`${godotExtractPath}/${godotFileName}`, "godot", "godot", godotCacheVersion, "linux");
         }
         core.info(`${godotLabel} cached!`);
         return godotPath;
@@ -72,20 +74,22 @@ function getTemplates(version, mono) {
     return __awaiter(this, void 0, void 0, function* () {
         const templatesLabel = "Export Templates for " + version + (mono ? " Mono" : "");
         const tenplatesCacheVersion = version + (mono ? "-mono" : "");
-        let templatesCachePath = tc.find("godot-export-templates", tenplatesCacheVersion, process.platform);
+        let templatesCachePath = tc.find("godot-export-templates", tenplatesCacheVersion, "linux");
         if (templatesCachePath) {
             core.info(`${templatesLabel} found in cache! Path: ${templatesCachePath}`);
         }
         else {
-            const templatesFileName = `Godot_v${version}-stable_${mono ? "mono_" : ""}export_templates`;
+            const templatesFileName = `Godot_v${version}-stable_export_templates`;
+            const url = `https://github.com/godotengine/godot-builds/releases/download/${version}-stable/${templatesFileName}.tpz`;
             core.info(`Attempting to download ${templatesLabel} export templates...`);
-            const templatesDownloadPath = yield tc.downloadTool(`https://github.com/godotengine/godot-builds/releases/download/${version}/${templatesFileName}.tpz`);
+            core.info(`Download URL: ${url}`);
+            const templatesDownloadPath = yield tc.downloadTool(url);
             core.info(`${templatesLabel} donwload sucessfull!`);
             core.info(`Attempting to extract ${templatesLabel}`);
             const templatesExtractPath = yield tc.extractZip(templatesDownloadPath, undefined);
             core.info(`${templatesLabel} extracted to ${templatesExtractPath}`);
             core.info("Adding to cache...");
-            templatesCachePath = yield tc.cacheDir(`${templatesExtractPath}/templates`, "godot-export-templates", tenplatesCacheVersion, process.platform);
+            templatesCachePath = yield tc.cacheDir(`${templatesExtractPath}/templates`, "godot-export-templates", tenplatesCacheVersion, "linux");
             core.info(`${templatesLabel} cached!`);
         }
         const templatesPath = `/home/runner/.local/share/godot/templates/${version}.stable${mono ? ".mono" : ""}`;
@@ -140,7 +144,7 @@ function run() {
     return __awaiter(this, void 0, void 0, function* () {
         try {
             if (process.platform !== "linux") {
-                throw Error(`Setup Godot is only available for linux runners. Current platform: ${process.platform}`);
+                core.warning(`Setup Godot is only available for linux runners. Current platform: ${process.platform}`);
             }
             const godotVersion = core.getInput("godot-version", { required: true });
             const isMono = core.getBooleanInput("mono", { required: false });
