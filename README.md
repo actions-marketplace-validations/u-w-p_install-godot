@@ -1,21 +1,21 @@
-![test workflow](https://github.com/u-w-p/Setup-Godot/actions/workflows/test.yml/badge.svg)
+# Install-Godot
 
-# Setup Godot
+![test workflow](https://github.com/u-w-p/install-godot/actions/workflows/test.yml/badge.svg)
 
-This actions setus up Godot in the Github Action runner
+This actions sets up Godot in the Github Action runner
 
 It downloads and caches the specified version of the headless Godot executable, and optionally the default export templates
 
-**!!! IT ONLY WORKS ON LINUX RUNNERS !!!**
+**!!! ONLY WORKS ON LINUX RUNNERS !!!**
 
 ## Usage
 
 ```yaml
 steps:
   - uses: actions/checkout@v2
-  - uses: uwp/setup-godot@v2
+  - uses: u-w-p/install-godot@v2
     with:
-      godot-version: 3.3.3
+      godot-version: 3.5.2
   - name: Web Build
     run: |
       mkdir -v -p build/web
