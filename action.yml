@@ -1,8 +1,8 @@
-name: "Setup Godot"
-description: "Sets Godot in the Github Actions runner enviroment"
+name: "install-godot"
+description: "Downloads Godot in the Github Actions runner enviroment"
 author: "u-w-p"
 branding:
-  icon: "play"
+  icon: "download-cloud"
   color: "blue"
 inputs:
   godot-version:
@@ -10,7 +10,7 @@ inputs:
     description: "Godot version to download"
   mono:
     required: false
-    description: "If set to true, will download de mono version of Godot"
+    description: "If set to true, will download Mono version of Godot"
     default: false
   download-templates:
     required: false
