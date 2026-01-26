@@ -1,21 +1,21 @@
-name: 'Setup Godot'
-description: 'Sets Godot in the Github Actions runner enviroment'
-author: 'Vitorgus'
+name: "Setup Godot"
+description: "Sets Godot in the Github Actions runner enviroment"
+author: "u-w-p"
 branding:
-  icon: 'play'  
-  color: 'blue'
+  icon: "play"
+  color: "blue"
 inputs:
   godot-version:
     required: true
-    description: 'Godot version to download'
+    description: "Godot version to download"
   mono:
     required: false
-    description: 'If set to true, will download de mono version of Godot'
+    description: "If set to true, will download de mono version of Godot"
     default: false
   download-templates:
     required: false
-    description: 'If set to false, will skip the default export templates download'
+    description: "If set to false, will skip the default export templates download"
     default: true
 runs:
-  using: 'node12'
-  main: 'dist/index.js'
+  using: "node12"
+  main: "dist/index.js"

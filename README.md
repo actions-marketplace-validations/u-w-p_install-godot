@@ -1,4 +1,4 @@
-![test workflow](https://github.com/Vitorgus/Setup-Godot/actions/workflows/test.yml/badge.svg)
+![test workflow](https://github.com/u-w-p/Setup-Godot/actions/workflows/test.yml/badge.svg)
 
 # Setup Godot
 
@@ -8,14 +8,12 @@ It downloads and caches the specified version of the headless Godot executable, 
 
 **!!! IT ONLY WORKS ON LINUX RUNNERS !!!**
 
-Any attempt to use this action on windows or macos will throw an error
-
 ## Usage
 
 ```yaml
 steps:
   - uses: actions/checkout@v2
-  - uses: vitorgus/setup-godot@v1
+  - uses: uwp/setup-godot@v2
     with:
       godot-version: 3.3.3
   - name: Web Build
@@ -29,7 +27,6 @@ steps:
 ```
 
 ## Inputs
-
 
 ### godot-version `required`
 
@@ -47,9 +44,8 @@ If the actions should also download Godot's default export templates
 
 Default Value: `true`
 
-
 ## Why linux only?
 
 Godot has a special headless executable made for automated CLI usage, and it's curently only available on linux.
 
-I *guess* one could setup the normal godot version on windows and macOs runners if they really want to. But for now linux will be the only supported platform.
+I _guess_ one could setup the normal godot version on windows and macOs runners if they really want to. But for now linux will be the only supported platform.
